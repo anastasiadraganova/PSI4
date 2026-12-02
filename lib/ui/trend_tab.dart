@@ -5,6 +5,7 @@ import '../rates_repository.dart';
 import '../stats.dart';
 import 'common.dart';
 import 'rate_chart.dart';
+import 'theme.dart';
 
 /// Экран сравнения за период: график, минимум, максимум, среднее,
 /// изменение и тенденция.
@@ -132,11 +133,11 @@ class _TrendTabState extends State<TrendTab> {
   }
 
   static Color _trendColor(BuildContext context, Trend trend) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final palette = AppPalette.of(context);
     return switch (trend) {
-      Trend.up => dark ? const Color(0xFF6EE7A0) : const Color(0xFF15803D),
-      Trend.down => dark ? const Color(0xFFFF8A8A) : const Color(0xFFC62828),
-      Trend.flat => Theme.of(context).colorScheme.onSurfaceVariant,
+      Trend.up => palette.up,
+      Trend.down => palette.down,
+      Trend.flat => palette.textMuted,
     };
   }
 }
